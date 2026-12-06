@@ -7,6 +7,7 @@ using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations;
 
 namespace DonationHup.Domain.Entites
 {
@@ -39,6 +40,7 @@ namespace DonationHup.Domain.Entites
         public bool IsDeleted { get; set; } = false;
 
         public DateTime? DeletedAtUtc { get; set ;}
+        [Timestamp]
         public byte[]? RowVersion { get; private set; }
         public IReadOnlyCollection<Donation> Donations => _donations;
 

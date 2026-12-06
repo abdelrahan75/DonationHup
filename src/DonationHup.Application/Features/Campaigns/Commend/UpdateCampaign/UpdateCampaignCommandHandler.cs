@@ -57,7 +57,6 @@ namespace DonationHup.Application.Features.Campaigns.Commend.UpdateCampaign
             }
             catch (ConcurrencyException)
             {
-                // Someone saved a newer RowVersion first.
                 return Result.Failure<CampaignAdminDto>(CampaignErrors.ConcurrencyConflict);
             }
 
