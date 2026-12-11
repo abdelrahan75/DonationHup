@@ -21,6 +21,7 @@ namespace DonationHup.Application
             {
                 cfg.RegisterServicesFromAssembly(typeof(ApplicationDependencyInjection).Assembly);
                 cfg.AddOpenBehavior(typeof(ValidationBehavior<,>));
+                cfg.AddOpenBehavior(typeof(CacheInvalidationBehavior<,>));
             });
 
             services.AddValidatorsFromAssembly(typeof(ApplicationDependencyInjection).Assembly);
@@ -42,6 +43,20 @@ namespace DonationHup.Application
                 .ValidateDataAnnotations()
                 .ValidateOnStart();
 
+            services.AddOptions<CacheOptions>()
+                .Bind(configuration.GetSection(CacheOptions.SectionName))
+                .ValidateDataAnnotations()
+                .ValidateOnStart();
+
+            services.AddOptions<RateLimitOptions>()
+                .Bind(configuration.GetSection(RateLimitOptions.SectionName))
+                .ValidateDataAnnotations()
+                .ValidateOnStart();
+
+            services.AddOptions<CorsOptions>()
+                .Bind(configuration.GetSection(CorsOptions.SectionName))
+                .ValidateDataAnnotations()
+                .ValidateOnStart();
 
             return services;
         }

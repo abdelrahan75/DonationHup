@@ -21,7 +21,8 @@ namespace DonationHup.API.ErrorHandling
 
         public async ValueTask<bool> TryHandleAsync(HttpContext httpContext, Exception exception, CancellationToken cancellationToken)
         {
-            var error = exception switch
+            var error = exception 
+                switch
             {
                 ConcurrencyException => CampaignErrors.ConcurrencyConflict,
                 _ => Unexpected
@@ -29,9 +30,9 @@ namespace DonationHup.API.ErrorHandling
 
             // Expected business failures are a warning; anything else is an error with the full stack trace.
             if (error == Unexpected)
-                _logger.LogError(exception, "Unhandled exception. TraceId: {TraceId}", httpContext.TraceIdentifier);
+                _logger.LogError(exception, $"Unhandled exception. TraceId: {httpContext.TraceIdentifier}");
             else
-                _logger.LogWarning("{Code}: {Message}. TraceId: {TraceId}", error.Code, exception.Message, httpContext.TraceIdentifier);
+                _logger.LogWarning($"{error.Code}: {error.Message}. TraceId: {httpContext.TraceIdentifier}");
 
             var result = ProblemFactory.Create(httpContext, error);
             httpContext.Response.StatusCode = result.StatusCode!.Value;

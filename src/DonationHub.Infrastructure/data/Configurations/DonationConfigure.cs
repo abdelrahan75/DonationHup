@@ -12,7 +12,7 @@ namespace DonationHub.Infrastructure.data.Configurations
 {
     public class DonationConfigure : IEntityTypeConfiguration<Donation>
     {
-    public void Configure(EntityTypeBuilder<Donation> builder)
+        public void Configure(EntityTypeBuilder<Donation> builder)
         {
             builder.ToTable("Donations");
             builder.HasKey(d => d.Id);
@@ -22,6 +22,13 @@ namespace DonationHub.Infrastructure.data.Configurations
             builder.Property(d => d.FailureReason).HasMaxLength(500);
             builder.Property(d => d.ReceiptNumber).HasMaxLength(20);
             builder.Property(d => d.ReceiptFileName).HasMaxLength(260);
+
+            builder.HasIndex(d => d.ReceiptNumber)
+                .IsUnique()
+                .HasFilter("[ReceiptNumber] IS NOT NULL");
+
+            builder.HasIndex(d => new { d.DonorUserId, d.CreatedAt });
+            builder.HasIndex(d => d.CampaignId);
 
             builder.HasMany(d => d.PaymentAttempts)
                 .WithOne()

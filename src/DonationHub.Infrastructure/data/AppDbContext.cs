@@ -16,7 +16,7 @@ using System.Threading.Tasks;
 
 namespace DonationHub.Infrastructure.data
 {
-    public class AppDbContext : IdentityDbContext<ApplicationUser , IdentityRole<Guid> , Guid> , IAppDbContext
+    public class AppDbContext : IdentityDbContext<ApplicationUser, IdentityRole<Guid>, Guid>, IAppDbContext
     {
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
         {
@@ -32,6 +32,7 @@ namespace DonationHub.Infrastructure.data
 
         IQueryable<Category> IAppDbContext.Categories => Categories.AsNoTracking();
         IQueryable<Campaign> IAppDbContext.Campaigns => Campaigns.AsNoTracking();
+        IQueryable<Donation> IAppDbContext.Donations => Donations.AsNoTracking();
 
         Task<List<T>> IAppDbContext.ToListAsync<T>(IQueryable<T> query, CancellationToken cancellationToken) where T : class =>
             query.ToListAsync(cancellationToken);
@@ -39,13 +40,18 @@ namespace DonationHub.Infrastructure.data
         Task<T?> IAppDbContext.FirstOrDefaultAsync<T>(IQueryable<T> query, CancellationToken cancellationToken) where T : class =>
             query.FirstOrDefaultAsync(cancellationToken);
 
+        Task<int> IAppDbContext.CountAsync<T>(IQueryable<T> query, CancellationToken cancellationToken) =>
+            query.CountAsync(cancellationToken);
+
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
-            base.OnModelCreating(builder); 
+            base.OnModelCreating(builder);
             builder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
+            builder.HasSequence<long>("ReceiptNumbers").StartsAt(1).IncrementsBy(1);
         }
 
-        
+
     }
 }
+

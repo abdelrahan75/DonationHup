@@ -1,33 +1,45 @@
-﻿using DonationHup.Application.Common.Interfaces;
+﻿using DonationHup.Application.Common.Caching;
+using DonationHup.Application.Common.Interfaces;
 using DonationHup.Application.Common.Results;
+using DonationHup.Application.Features.Campaigns;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace DonationHup.Application.Features.Categories.Quey.GetCategorieById
 {
-    public class GetCategoryByIdHandler : IRequestHandler<GetCategoryByIdQuary, Result<CategoryDto>>
+    public class GetCategoryByIdHandler : IRequestHandler<GetCategoryByIdQuary, Result<PublicCategoryDto>>
     {
-        private readonly IAppDbContext app;
+        private readonly IAppDbContext _db;
+        private readonly ICacheService _cache;
 
-        public GetCategoryByIdHandler(IAppDbContext _app)
+        public GetCategoryByIdHandler(IAppDbContext db, ICacheService cache)
         {
-            app = _app;
+            _db = db;
+            _cache = cache;
         }
 
-        public async Task<Result<CategoryDto>> Handle(GetCategoryByIdQuary request, CancellationToken cancellationToken)
+        public async Task<Result<PublicCategoryDto>> Handle(GetCategoryByIdQuary request, CancellationToken cancellationToken)
         {
-            var query = app.Categories.
-                Where(c=> c.Id == request.id)
-                .Select(c => new CategoryDto(c.Id, c.ArName, c.EnName, c.ArDescription, c.EnDescription));
-            var category = await app.FirstOrDefaultAsync(query, cancellationToken);
+            var arabic = CampaignMapping.IsArabic(request.Language);
+
+            var category = await _cache.GetOrCreateAsync(
+                CacheGroups.Categories,
+                CacheKeys.CategoryDetails(request.id, arabic),
+                async ct =>
+                {
+                    var query = _db.Categories
+                        .Where(c => c.Id == request.id)
+                        .Select(c => new PublicCategoryDto(
+                            c.Id,
+                            arabic ? c.ArName : c.EnName,
+                            arabic ? c.ArDescription : c.EnDescription));
+
+                    return await _db.FirstOrDefaultAsync(query, ct);
+                },
+                cancellationToken);
 
             return category is null
-                        ? Result.Failure<CategoryDto>(CategoryErrors.NotFound)
-                        : Result.Success(category);
+                ? Result.Failure<PublicCategoryDto>(CategoryErrors.NotFound)
+                : Result.Success(category);
         }
     }
 }

@@ -1,18 +1,12 @@
 ﻿using DonationHup.Domain.Common;
 using DonationHup.Domain.Enum;
-using DonationHup.Domain;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Collections.ObjectModel;
 
 namespace DonationHup.Domain.Entites
 {
     public class Donation : Entity
     {
         private readonly List<PaymentAttempt> _paymentAttempts = new();
+
         public Guid CampaignId { get; private set; }
 
         public Campaign Campaign { get; private set; }
@@ -23,53 +17,61 @@ namespace DonationHup.Domain.Entites
 
         public DonationStutes Stutes { get; private set; } = DonationStutes.Pending;
 
-
         public DateTime? CompletedAt { get; private set; }
 
         public string? FailureReason { get; private set; }
+
         public string? ReceiptNumber { get; private set; }
+
         public string? ReceiptFileName { get; private set; }
 
         public IReadOnlyCollection<PaymentAttempt> PaymentAttempts => _paymentAttempts;
 
         private Donation() { }
 
-
-        public static Donation Create(
-        Guid campaignId, Guid donorUserId,
-        decimal amount, decimal minAmount, decimal maxAmount,
-        DateTime nowUtc)
+        public static DomainResult<Donation> Create(
+            Guid campaignId, Guid donorUserId,
+            decimal amount, decimal minAmount, decimal maxAmount,
+            DateTime nowUtc)
         {
-
             if (amount < minAmount || amount > maxAmount)
-                throw new DomainException("Donation.AmountOutOfRange", $"The amount must be between {minAmount} and {maxAmount}.");
+                return DomainResult.Failure<Donation>(new DomainError(
+                    "Donation.AmountOutOfRange", $"The amount must be between {minAmount} and {maxAmount}."));
 
-            return new Donation
+            return DomainResult.Success(new Donation
             {
                 CampaignId = campaignId,
                 DonorUserId = donorUserId,
                 Amount = amount,
                 Stutes = DonationStutes.Pending,
                 CreatedAt = nowUtc
-            };
+            });
         }
-        public void MarkSucceeded(string receiptNumber, DateTime nowUtc)
+
+        public DomainResult MarkSucceeded(string receiptNumber, DateTime nowUtc)
         {
-            EnsurePending(); // invariant 8
+            if (CheckPending() is { } error)
+                return DomainResult.Failure(error);
+
             Stutes = DonationStutes.Succeeded;
             CompletedAt = nowUtc;
             ReceiptNumber = receiptNumber;
+            return DomainResult.Success();
         }
-        public void MarkFailed(string reason)
+
+        public DomainResult MarkFailed(string reason)
         {
-            EnsurePending(); // invariant 8
+            if (CheckPending() is { } error)
+                return DomainResult.Failure(error);
+
             Stutes = DonationStutes.Failed;
             FailureReason = reason;
+            return DomainResult.Success();
         }
-        private void EnsurePending()
-        {
-            if (Stutes != DonationStutes.Pending)
-                throw new DomainException("Donation.InvalidState", "Only a pending donation can change its state.");
-        }
+
+        private DomainError? CheckPending() =>
+            Stutes != DonationStutes.Pending
+                ? new DomainError("Donation.InvalidState", "Only a pending donation can change its state.")
+                : null;
     }
 }

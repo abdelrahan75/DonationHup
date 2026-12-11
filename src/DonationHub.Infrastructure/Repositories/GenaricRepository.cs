@@ -13,16 +13,18 @@ namespace DonationHub.Infrastructure.Repositories
 {
     public class GenaricRepository<T> : IGenericRepository<T> where T : Entity
     {
+        private readonly AppDbContext _context;
         private readonly DbSet<T> _set;
 
         public GenaricRepository(AppDbContext context)
         {
+            _context = context;
             _set = context.Set<T>();
         }
 
         public async Task<T?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
         {
-           return await _set.FirstOrDefaultAsync(e => e.Id == id, cancellationToken);
+            return await _set.FirstOrDefaultAsync(e => e.Id == id, cancellationToken);
         }
 
         public async Task AddAsync(T entity, CancellationToken cancellationToken = default)
@@ -30,12 +32,17 @@ namespace DonationHub.Infrastructure.Repositories
             await _set.AddAsync(entity, cancellationToken);
         }
 
-        public void Update(T entity) { 
-            _set.Update(entity); 
+        public void Update(T entity)
+        {
+            _set.Update(entity);
         }
 
-        public void Remove(T entity) { 
-            _set.Remove(entity); 
+        public void Remove(T entity)
+        {
+            _set.Remove(entity);
         }
+
+        public Task ReloadAsync(T entity, CancellationToken cancellationToken = default) =>
+            _context.Entry(entity).ReloadAsync(cancellationToken);
     }
 }

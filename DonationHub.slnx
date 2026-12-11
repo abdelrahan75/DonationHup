@@ -5,12 +5,7 @@
     <Project Path="src/DonationHup.Application/DonationHup.Application.csproj" />
     <Project Path="src/DonationHup.Domain/DonationHup.Domain.csproj" />
   </Folder>
-  <Folder Name="/test/" />
-  <Folder Name="/test/DonationHub.UnitTests/">
-    <File Path="CampaignDomainTests.cs" />
-    <File Path="CampaignMappingTests.cs" />
-    <File Path="HandlerTests.cs" />
-    <File Path="TestHelpers.cs" />
-    <File Path="ValidatorTests.cs" />
+  <Folder Name="/test/">
+    <Project Path="DonationHub/DonationHub.UnitTest.csproj" Id="176de45b-91a3-456c-8c96-59c40e40ea26" />
   </Folder>
 </Solution>

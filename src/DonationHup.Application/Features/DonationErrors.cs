@@ -1,9 +1,5 @@
 ﻿using DonationHup.Application.Common.Results;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using DonationHup.Domain.Common;
 
 namespace DonationHup.Application.Features
 {
@@ -17,5 +13,15 @@ namespace DonationHup.Application.Features
 
         public static readonly Error InvalidState =
             new("Donation.InvalidState", "The donation is already in a final state.", ErrorType.Conflict);
+
+        public static readonly Error ConcurrencyConflict =
+            new("Donation.ConcurrencyConflict", "The campaign is being updated by other donations. Try again.", ErrorType.Conflict);
+
+        public static Error FromDomain(DomainError e) => e.Code switch
+        {
+            "Donation.AmountOutOfRange" => AmountOutOfRange,
+            "Donation.InvalidState" => InvalidState,
+            _ => new Error(e.Code, e.Message, ErrorType.UnprocessableEntity)
+        };
     }
 }

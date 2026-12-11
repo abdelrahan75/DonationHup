@@ -1,14 +1,19 @@
-﻿using DonationHup.Application.Common.Results;
+﻿using DonationHup.Application.Common.Paging;
+using DonationHup.Application.Common.Results;
+using DonationHup.Domain.Enum;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace DonationHup.Application.Features.Campaigns.query.GetCampaigns
 {
-    public record GetCampaignsQuery(string? Language = null) : IRequest<Result<List<CampaignDto>>>
+    public record GetCampaignsQuery(
+        string? Search = null,
+        Guid? CategoryId = null,
+        CampaignStutes? Status = null,
+        string? SortBy = null,
+        bool Descending = false,
+        int Page = 1,
+        int PageSize = 20,
+        string? Language = null) : IRequest<Result<PagedList<CampaignDto>>>
     {
     }
 }

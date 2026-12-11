@@ -1,4 +1,5 @@
-﻿using DonationHup.Application.Common.Results;
+﻿using DonationHup.Application.Common.Caching;
+using DonationHup.Application.Common.Results;
 using MediatR;
 using System;
 using System.Collections.Generic;
@@ -8,9 +9,13 @@ using System.Threading.Tasks;
 
 namespace DonationHup.Application.Features.Categories.Commend.UpdateCategory
 {
-    public record UpdateCategoryCommend (
-    Guid Id, string NameAr, string NameEn, string? DescriptionAr, string? DescriptionEn) : IRequest<Result<CategoryDto>>;
-    
+    public record UpdateCategoryCommend(
+    Guid Id, string NameAr, string NameEn, string? DescriptionAr, string? DescriptionEn) : IRequest<Result<CategoryDto>>, IInvalidatesCache
+    {
+        public IReadOnlyCollection<string> Groups => new[] { CacheGroups.Categories };
     }
+
+}
+
 
 

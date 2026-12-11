@@ -1,14 +1,17 @@
-﻿using DonationHup.Application.Common.Results;
+﻿using DonationHup.Application.Common.Paging;
+using DonationHup.Application.Common.Results;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace DonationHup.Application.Features.Campaigns.query.GetSuccessStories
 {
-    public record GetSuccessStoriesQuery(string? Language = null) : IRequest<Result<List<CampaignDto>>>
+    public record GetSuccessStoriesQuery(
+        string? Search = null,
+        Guid? CategoryId = null,
+        string? SortBy = null,
+        bool Descending = false,
+        int Page = 1,
+        int PageSize = 20,
+        string? Language = null) : IRequest<Result<PagedList<CampaignDto>>>
     {
     }
 }
