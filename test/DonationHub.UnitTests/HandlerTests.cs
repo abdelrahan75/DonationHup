@@ -1,4 +1,4 @@
-﻿using DonationHup.Application.Common.Behavior;
+using DonationHup.Application.Common.Behavior;
 using DonationHup.Application.Common.Exceptions;
 using DonationHup.Application.Common.Interfaces;
 using DonationHup.Application.Common.Results;
@@ -11,7 +11,9 @@ using DonationHup.Application.Features.Campaigns.Commend.UpdateCampaign;
 using DonationHup.Application.Features.Categories;
 using DonationHup.Domain.Entites;
 using FluentAssertions;
+using Microsoft.AspNetCore.Authorization;
 using Moq;
+using System.Security.Claims;
 using Xunit;
 using static DonationHub.UnitTests.TestData;
 
@@ -24,6 +26,15 @@ namespace DonationHub.UnitTests
         private readonly Mock<IGenericRepository<Category>> _categories = new();
         private readonly Mock<IUnitofWork> _uow = new();
         private readonly FixedTimeProvider _time = new(Now);
+        private readonly Mock<IAuthorizationService> _auth = new();
+        private readonly Mock<ICurrentUser> _user = new();
+
+        public HandlerTests()
+        {
+            _user.Setup(u => u.Principal).Returns(new ClaimsPrincipal());
+            _auth.Setup(a => a.AuthorizeAsync(It.IsAny<ClaimsPrincipal>(), It.IsAny<object?>(), It.IsAny<string>()))
+                .ReturnsAsync(AuthorizationResult.Success());
+        }
 
         private static Category NewCategory() => Category.Create("ص", "Health", "و", "D", Now);
 
@@ -93,7 +104,7 @@ namespace DonationHub.UnitTests
             var cmd = UpdateCmd(Guid.NewGuid(), Guid.NewGuid());
             _campaigns.Setup(r => r.GetByIdAsync(cmd.Id, It.IsAny<CancellationToken>()))
                 .ReturnsAsync((Campaign?)null);
-            var handler = new UpdateCampaignCommandHandler(_campaigns.Object, _categories.Object, _uow.Object, _time);
+            var handler = new UpdateCampaignCommandHandler(_campaigns.Object, _categories.Object, _uow.Object, _time, _auth.Object, _user.Object);
 
             // Act
             var result = await handler.Handle(cmd, CancellationToken.None);
@@ -112,7 +123,7 @@ namespace DonationHub.UnitTests
             _categories.Setup(r => r.GetByIdAsync(cmd.CategoryId, It.IsAny<CancellationToken>())).ReturnsAsync(NewCategory());
             _uow.Setup(u => u.CompleteAsync(It.IsAny<CancellationToken>()))
                 .ThrowsAsync(new ConcurrencyException(new Exception("db")));
-            var handler = new UpdateCampaignCommandHandler(_campaigns.Object, _categories.Object, _uow.Object, _time);
+            var handler = new UpdateCampaignCommandHandler(_campaigns.Object, _categories.Object, _uow.Object, _time, _auth.Object, _user.Object);
 
             // Act
             var result = await handler.Handle(cmd, CancellationToken.None);
@@ -131,7 +142,7 @@ namespace DonationHub.UnitTests
             var cmd = UpdateCmd(campaign.Id, campaign.CategoryId, goal: 300);
             _campaigns.Setup(r => r.GetByIdAsync(cmd.Id, It.IsAny<CancellationToken>())).ReturnsAsync(campaign);
             _categories.Setup(r => r.GetByIdAsync(cmd.CategoryId, It.IsAny<CancellationToken>())).ReturnsAsync(NewCategory());
-            var handler = new UpdateCampaignCommandHandler(_campaigns.Object, _categories.Object, _uow.Object, _time);
+            var handler = new UpdateCampaignCommandHandler(_campaigns.Object, _categories.Object, _uow.Object, _time, _auth.Object, _user.Object);
 
             // Act
             var result = await handler.Handle(cmd, CancellationToken.None);
@@ -149,7 +160,7 @@ namespace DonationHub.UnitTests
             // Arrange
             var campaign = NewCampaign();
             _campaigns.Setup(r => r.GetByIdAsync(campaign.Id, It.IsAny<CancellationToken>())).ReturnsAsync(campaign);
-            var handler = new DeleteCampaignCommandHandler(_campaigns.Object, _uow.Object, _time);
+            var handler = new DeleteCampaignCommandHandler(_campaigns.Object, _uow.Object, _time, _auth.Object, _user.Object);
 
             // Act
             var result = await handler.Handle(new DeleteCampaignCommand(campaign.Id), CancellationToken.None);

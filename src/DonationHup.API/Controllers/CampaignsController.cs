@@ -1,4 +1,4 @@
-﻿using Asp.Versioning;
+using Asp.Versioning;
 using DonationHup.API.Models;
 using DonationHup.Application.Features.Campaigns.Commend.CreateCampaigns;
 using DonationHup.Application.Features.Campaigns.Commend.DeleteCampaign;
@@ -15,7 +15,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace DonationHup.API.Controllers
 {
-    [Asp.Versioning.ApiVersion("1.0")]
+    [ApiVersion("1.0")]
     [Route("api/v{version:apiVersion}/campaigns")]
     public class CampaignsController : ApiController
     {
@@ -68,4 +68,3 @@ namespace DonationHup.API.Controllers
             Handle(await Sender.Send(new DeleteCampaignCommand(id), ct));
     }
 }
-

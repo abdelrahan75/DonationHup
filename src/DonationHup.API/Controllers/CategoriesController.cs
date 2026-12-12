@@ -1,4 +1,4 @@
-﻿using Asp.Versioning;
+using Asp.Versioning;
 using DonationHup.Application.Features.Categories.Commend.CreateCategory;
 using DonationHup.Application.Features.Categories.Commend.DeleteCategory;
 using DonationHup.Application.Features.Categories.Commend.UpdateCategory;
@@ -14,7 +14,7 @@ namespace DonationHup.API.Controllers
 {
     [ApiVersion("1.0")]
     [Route("api/v{version:apiVersion}/categories")]
-    public class CategoriesController : ApiController
+    public class CategoriesController : ApiController 
     {
         public CategoriesController(ISender sender) : base(sender) { }
         [AllowAnonymous]

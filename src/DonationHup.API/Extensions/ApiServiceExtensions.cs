@@ -1,4 +1,4 @@
-﻿using Asp.Versioning;
+using Asp.Versioning;
 using DonationHup.API.ErrorHandling;
 using DonationHup.API.OpenApi;
 using DonationHup.Application.Common.Results;
@@ -9,8 +9,6 @@ using Microsoft.AspNetCore.Localization;
 using Microsoft.Extensions.Options;
 using System.Globalization;
 using System.Threading.RateLimiting;
-using Microsoft.AspNetCore.Mvc;
-using ApiVersion = Asp.Versioning.ApiVersion;
 
 namespace DonationHup.API.Extensions
 {
@@ -40,11 +38,11 @@ namespace DonationHup.API.Extensions
         public static IServiceCollection AddApiVersioningWithDocs(this IServiceCollection services)
         {
             services.AddApiVersioning(options =>
-            {
-                options.DefaultApiVersion = new ApiVersion(1, 0);
-                options.ReportApiVersions = true;
-                options.ApiVersionReader = new Asp.Versioning.UrlSegmentApiVersionReader();
-            })
+                {
+                    options.DefaultApiVersion = new ApiVersion(1, 0);
+                    options.ReportApiVersions = true;
+                    options.ApiVersionReader = new UrlSegmentApiVersionReader();
+                })
                 .AddMvc()
                 .AddApiExplorer(options =>
                 {

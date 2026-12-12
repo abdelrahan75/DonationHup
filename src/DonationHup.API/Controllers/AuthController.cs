@@ -1,4 +1,5 @@
-﻿using DonationHup.Application;
+using Asp.Versioning;
+using DonationHup.Application;
 using DonationHup.Application.Features.Auth;
 using DonationHup.Application.Features.Auth.GetCurrentUser;
 using DonationHup.Application.Features.Auth.Login;
@@ -9,7 +10,6 @@ using MediatR;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Asp.Versioning;
 
 namespace DonationHup.API.Controllers
 {
@@ -47,4 +47,4 @@ namespace DonationHup.API.Controllers
         public async Task<IActionResult> Me(CancellationToken ct) =>
             Handle(await Sender.Send(new GetCurrentUserQuery(CurrentUserId), ct));
     }
-}
+    }

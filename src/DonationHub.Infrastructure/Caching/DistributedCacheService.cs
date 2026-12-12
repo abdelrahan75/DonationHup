@@ -1,9 +1,8 @@
-﻿using DonationHup.Application.Common.Caching;
+using DonationHup.Application.Common.Caching;
 using DonationHup.Application.Optians;
 using Microsoft.Extensions.Caching.Distributed;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using Microsoft.Identity.Client;
 using System.Text.Json;
 
 namespace DonationHub.Infrastructure.Caching
@@ -13,12 +12,12 @@ namespace DonationHub.Infrastructure.Caching
         private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
         private readonly IDistributedCache _cache;
-        private readonly DonationHup.Application.Optians.CacheOptions _options;
+        private readonly CacheOptions _options;
         private readonly ILogger<DistributedCacheService> _logger;
 
         public DistributedCacheService(
             IDistributedCache cache,
-            IOptions<DonationHup.Application.Optians.CacheOptions> options,
+            IOptions<CacheOptions> options,
             ILogger<DistributedCacheService> logger)
         {
             _cache = cache;

@@ -1,17 +1,16 @@
-﻿using DonationHup.Application.Common.Caching;
+using DonationHup.Application.Common.Caching;
 using DonationHup.Application.Optians;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Options;
-using Microsoft.Identity.Client;
 
 namespace DonationHub.Infrastructure.Caching
 {
     public class MemoryCacheService : ICacheService
     {
         private readonly IMemoryCache _memory;
-        private readonly DonationHup.Application.Optians.CacheOptions _options;
+        private readonly CacheOptions _options;
 
-        public MemoryCacheService(IMemoryCache memory, IOptions<DonationHup.Application.Optians.CacheOptions> options)
+        public MemoryCacheService(IMemoryCache memory, IOptions<CacheOptions> options)
         {
             _memory = memory;
             _options = options.Value;
@@ -50,4 +49,3 @@ namespace DonationHub.Infrastructure.Caching
         private static string TokenKey(string group) => $"{group}:token";
     }
 }
-

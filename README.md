@@ -244,3 +244,68 @@ Each decision lists the **reason** and the **alternative** that was considered.
 - [x] Unit tests (xUnit, Moq, FluentAssertions): `dotnet test`
 
 **Next (Sprint 3):** donations, pagination/filtering, localized messages, Campaign Manager role.
+
+---
+
+## Sprint 3
+
+Donations, ownership rules, paging, caching, localization, versioning, rate limiting and CORS.
+
+### Run Redis
+
+```bash
+docker run -d --name redis -p 6379:6379 redis:alpine
+```
+
+`Cache:Provider` in `appsettings.json` picks the cache. `Redis` uses `ConnectionStrings:Redis`, `Memory` keeps everything inside the process. If Redis is down the API logs a warning and reads from the database, so requests still succeed.
+
+### Migration
+
+The donation work adds a SQL sequence (`ReceiptNumbers`) and a unique index on `Donations.ReceiptNumber`:
+
+```bash
+dotnet ef migrations add Sprint3 --project src/DonationHub.Infrastructure --startup-project src/DonationHup.API
+dotnet ef database update --project src/DonationHub.Infrastructure --startup-project src/DonationHup.API
+```
+
+### Endpoints
+
+All routes live under `/api/v1`.
+
+| Method | Path | Access |
+|---|---|---|
+| POST | `/campaigns/{campaignId}/donations` | any signed-in user |
+| GET | `/donations/mine` | any signed-in user |
+| GET | `/donations/{id}` | owner or Admin |
+| GET | `/admin/donations` | Admin |
+| POST | `/admin/donations/{id}/mark-succeeded` | Admin (temporary, removed in Sprint 5) |
+| GET | `/campaigns/mine` | CampaignManager, Admin |
+
+Lists take `page`, `pageSize` (default 20, max 50), `sortBy`, `descending`. Campaign lists also take `search`, `categoryId`, `status`. Admin donations take `status`, `campaignId`, `donorId`, `from`, `to`.
+
+### Decisions
+
+- **Ownership.** `CampaignOwnershipHandler` succeeds for an Admin or for the user whose id matches `CreatedByUserId`. Update and Delete load the campaign, call `AuthorizeAsync`, and answer `Campaign.NotFound` when it fails, so another manager's campaign looks exactly like a missing one. The same rule is applied to `GET /campaigns/{id}/admin`, `GET /donations/{id}` and both "mine" lists.
+- **Amount range.** Both ends are inside the range: 1.00 and 10,000.00 are accepted, 0.99 and 10,000.01 are rejected.
+- **Success flow.** Donation status, `CompletedAt`, `ReceiptNumber`, `RaisedAmount` and the campaign status change in one `SaveChangesAsync`, which is one transaction.
+- **Receipt numbers.** A SQL sequence generates the number (`DN-{year}-{6 digits}`), and a unique index backs it up. A failed attempt can leave a gap in the numbers, never a duplicate.
+- **RaisedAmount.** The campaign `RowVersion` detects a concurrent save. The handler reloads the campaign and applies the amount again, up to 3 attempts, then returns `Donation.ConcurrencyConflict`. I chose this over `ExecuteUpdateAsync` so the "goal reached" rule stays inside the entity.
+- **Late payment.** If the campaign already ended or completed, the money is still accepted, the donation is Succeeded, and a warning is logged.
+- **Paging.** `count`, `Skip` and `Take` run in the database through one extension (`ToPagedListAsync`). Sorting is a whitelist (`endDate`, `raisedAmount`, `createdAt` for campaigns, `amount`, `createdAt` for donations) with `Id` as the tie-breaker. Anything else falls back to newest first.
+
+### Cache invalidation
+
+| Group | Cached | Cleared when |
+|---|---|---|
+| `campaigns` | public list pages, success stories, campaign details | a campaign is created, updated or deleted, or a donation succeeds |
+| `categories` | categories list and details | a category is created, updated or deleted |
+
+Every key contains the language and all query parameters (`campaigns:{token}:list:en:page=1:size=20:cat=...`). Each group has a random token stored in the cache and included in its keys. Invalidating a group replaces the token, so every old page becomes unreachable at once without deleting keys by prefix, and the old entries expire on their own (absolute 10 minutes, sliding 2 minutes). Invalidation runs in `CacheInvalidationBehavior` after a command succeeds. Nothing user-specific is cached.
+
+### Localization
+
+`Accept-Language: ar` returns Arabic, `en`, no header or anything unsupported returns English. The culture comes from the request localization middleware and is the single source for response fields, search and cache keys. Error and validation messages are translated at the edge from `Resources/SharedResource.*.resx`, keyed by the error code.
+
+### Rate limits and CORS
+
+Limits come from the `RateLimit` section: `global` 100 per minute per IP, `auth` 10 per minute per IP (login, register, refresh), `donations` 20 per minute per user. A rejected request gets 429 with `Retry-After` and a ProblemDetails body with code `Common.RateLimited`. Allowed origins come from `Cors:AllowedOrigins` and the app refuses to start if the list is empty or invalid.

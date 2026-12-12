@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Auth.AccountDeactivated" xml:space="preserve"><value>This account is deactivated.</value></data>
+  <data name="Auth.EmailAlreadyExists" xml:space="preserve"><value>This email is already registered.</value></data>
+  <data name="Auth.InvalidCredentials" xml:space="preserve"><value>Invalid email or password.</value></data>
+  <data name="Auth.RefreshTokenInvalid" xml:space="preserve"><value>The refresh token is invalid, expired or revoked.</value></data>
+  <data name="Auth.UserNotFound" xml:space="preserve"><value>User not found.</value></data>
+  <data name="Campaign.ConcurrencyConflict" xml:space="preserve"><value>The campaign was changed by someone else. Reload it and try again.</value></data>
+  <data name="Campaign.EndDateInPast" xml:space="preserve"><value>The end date must be in the future.</value></data>
+  <data name="Campaign.GoalBelowRaised" xml:space="preserve"><value>The goal cannot be lower than the amount already raised.</value></data>
+  <data name="Campaign.NotActive" xml:space="preserve"><value>The campaign is completed or expired.</value></data>
+  <data name="Campaign.NotFound" xml:space="preserve"><value>Campaign was not found.</value></data>
+  <data name="Campaign.InvalidGoal" xml:space="preserve"><value>The goal amount must be greater than zero.</value></data>
+  <data name="Category.HasCampaigns" xml:space="preserve"><value>This category still has campaigns and cannot be deleted.</value></data>
+  <data name="Category.NameArAlreadyExists" xml:space="preserve"><value>A category with this Arabic name already exists.</value></data>
+  <data name="Category.NameEnAlreadyExists" xml:space="preserve"><value>A category with this English name already exists.</value></data>
+  <data name="Category.NotFound" xml:space="preserve"><value>Category not found.</value></data>
+  <data name="Common.RateLimited" xml:space="preserve"><value>Too many requests. Try again later.</value></data>
+  <data name="Common.UnexpectedError" xml:space="preserve"><value>An unexpected error occurred.</value></data>
+  <data name="Donation.AmountOutOfRange" xml:space="preserve"><value>The amount is outside the allowed range.</value></data>
+  <data name="Donation.ConcurrencyConflict" xml:space="preserve"><value>The campaign is being updated by other donations. Try again.</value></data>
+  <data name="Donation.InvalidState" xml:space="preserve"><value>The donation is already in a final state.</value></data>
+  <data name="Donation.NotFound" xml:space="preserve"><value>Donation not found.</value></data>
+  <data name="File.InvalidType" xml:space="preserve"><value>This file type is not allowed.</value></data>
+  <data name="File.TooLarge" xml:space="preserve"><value>The file exceeds the maximum size.</value></data>
+  <data name="Idempotency.KeyReusedWithDifferentRequest" xml:space="preserve"><value>The same Idempotency-Key was used with a different request.</value></data>
+  <data name="Payment.InvalidSignature" xml:space="preserve"><value>The webhook signature is invalid.</value></data>
+  <data name="Validation.Failed" xml:space="preserve"><value>One or more validation errors occurred.</value></data>
+  <data name="The value is invalid." xml:space="preserve"><value>The value is invalid.</value></data>
+  <data name="The end date must be in the future." xml:space="preserve"><value>The end date must be in the future.</value></data>
+  <data name="Password must contain an uppercase letter." xml:space="preserve"><value>Password must contain an uppercase letter.</value></data>
+  <data name="Password must contain a lowercase letter." xml:space="preserve"><value>Password must contain a lowercase letter.</value></data>
+  <data name="Password must contain a digit." xml:space="preserve"><value>Password must contain a digit.</value></data>
+  <data name="PreferredLanguage must be 'en' or 'ar'." xml:space="preserve"><value>PreferredLanguage must be 'en' or 'ar'.</value></data>
+  <data name="Role must be 'Admin' or 'CampaignManager'." xml:space="preserve"><value>Role must be 'Admin' or 'CampaignManager'.</value></data>
+</root>

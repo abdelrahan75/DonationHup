@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Auth.AccountDeactivated" xml:space="preserve"><value>هذا الحساب معطّل.</value></data>
+  <data name="Auth.EmailAlreadyExists" xml:space="preserve"><value>هذا البريد الإلكتروني مسجّل بالفعل.</value></data>
+  <data name="Auth.InvalidCredentials" xml:space="preserve"><value>البريد الإلكتروني أو كلمة المرور غير صحيحة.</value></data>
+  <data name="Auth.RefreshTokenInvalid" xml:space="preserve"><value>رمز التجديد غير صالح أو منتهي أو تم إلغاؤه.</value></data>
+  <data name="Auth.UserNotFound" xml:space="preserve"><value>المستخدم غير موجود.</value></data>
+  <data name="Campaign.ConcurrencyConflict" xml:space="preserve"><value>تم تعديل الحملة بواسطة شخص آخر. أعد تحميلها وحاول مرة أخرى.</value></data>
+  <data name="Campaign.EndDateInPast" xml:space="preserve"><value>يجب أن يكون تاريخ الانتهاء في المستقبل.</value></data>
+  <data name="Campaign.GoalBelowRaised" xml:space="preserve"><value>لا يمكن أن يكون الهدف أقل من المبلغ الذي تم جمعه.</value></data>
+  <data name="Campaign.NotActive" xml:space="preserve"><value>الحملة مكتملة أو منتهية.</value></data>
+  <data name="Campaign.NotFound" xml:space="preserve"><value>الحملة غير موجودة.</value></data>
+  <data name="Campaign.InvalidGoal" xml:space="preserve"><value>يجب أن يكون مبلغ الهدف أكبر من صفر.</value></data>
+  <data name="Category.HasCampaigns" xml:space="preserve"><value>لا يمكن حذف هذا التصنيف لأنه يحتوي على حملات.</value></data>
+  <data name="Category.NameArAlreadyExists" xml:space="preserve"><value>يوجد تصنيف بنفس الاسم العربي.</value></data>
+  <data name="Category.NameEnAlreadyExists" xml:space="preserve"><value>يوجد تصنيف بنفس الاسم الإنجليزي.</value></data>
+  <data name="Category.NotFound" xml:space="preserve"><value>التصنيف غير موجود.</value></data>
+  <data name="Common.RateLimited" xml:space="preserve"><value>عدد الطلبات كبير جدًا. حاول مرة أخرى لاحقًا.</value></data>
+  <data name="Common.UnexpectedError" xml:space="preserve"><value>حدث خطأ غير متوقع.</value></data>
+  <data name="Donation.AmountOutOfRange" xml:space="preserve"><value>المبلغ خارج النطاق المسموح.</value></data>
+  <data name="Donation.ConcurrencyConflict" xml:space="preserve"><value>الحملة قيد التحديث بواسطة تبرعات أخرى. حاول مرة أخرى.</value></data>
+  <data name="Donation.InvalidState" xml:space="preserve"><value>التبرع في حالة نهائية بالفعل.</value></data>
+  <data name="Donation.NotFound" xml:space="preserve"><value>التبرع غير موجود.</value></data>
+  <data name="File.InvalidType" xml:space="preserve"><value>نوع الملف غير مسموح.</value></data>
+  <data name="File.TooLarge" xml:space="preserve"><value>حجم الملف يتجاوز الحد الأقصى.</value></data>
+  <data name="Idempotency.KeyReusedWithDifferentRequest" xml:space="preserve"><value>تم استخدام نفس مفتاح Idempotency-Key مع طلب مختلف.</value></data>
+  <data name="Payment.InvalidSignature" xml:space="preserve"><value>توقيع الـ webhook غير صالح.</value></data>
+  <data name="Validation.Failed" xml:space="preserve"><value>حدث خطأ واحد أو أكثر في التحقق من البيانات.</value></data>
+  <data name="The value is invalid." xml:space="preserve"><value>القيمة غير صالحة.</value></data>
+  <data name="The end date must be in the future." xml:space="preserve"><value>يجب أن يكون تاريخ الانتهاء في المستقبل.</value></data>
+  <data name="Password must contain an uppercase letter." xml:space="preserve"><value>يجب أن تحتوي كلمة المرور على حرف كبير.</value></data>
+  <data name="Password must contain a lowercase letter." xml:space="preserve"><value>يجب أن تحتوي كلمة المرور على حرف صغير.</value></data>
+  <data name="Password must contain a digit." xml:space="preserve"><value>يجب أن تحتوي كلمة المرور على رقم.</value></data>
+  <data name="PreferredLanguage must be 'en' or 'ar'." xml:space="preserve"><value>يجب أن تكون اللغة المفضلة 'en' أو 'ar'.</value></data>
+  <data name="Role must be 'Admin' or 'CampaignManager'." xml:space="preserve"><value>يجب أن يكون الدور 'Admin' أو 'CampaignManager'.</value></data>
+</root>
