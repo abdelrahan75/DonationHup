@@ -10,7 +10,6 @@ using Microsoft.Extensions.Options;
 using System.Globalization;
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Versioning;
 using ApiVersion = Asp.Versioning.ApiVersion;
 
 namespace DonationHup.API.Extensions

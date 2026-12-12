@@ -14,8 +14,15 @@ namespace DonationHub.UnitTests
     {
         public static readonly DateTime Now = new(2026, 11, 21, 12, 0, 0, DateTimeKind.Utc);
 
-        public static Campaign NewCampaign(decimal goal = 1000, int daysToEnd = 10) =>
+        public static Campaign NewCampaign(decimal goal = 1000, int daysToEnd = 10, Guid? ownerId = null) =>
             Campaign.Create("عنوان", "Title", "وصف", "Description",
-                goal, Now.AddDays(daysToEnd), Guid.NewGuid(), Guid.NewGuid(), Now).Value!;
+                goal, Now.AddDays(daysToEnd), Guid.NewGuid(), ownerId ?? Guid.NewGuid(), Now).Value!;
+
+        public static Donation NewDonation(Campaign campaign, Guid? donorId = null, decimal amount = 25m)
+        {
+            var donation = Donation.Create(campaign.Id, donorId ?? Guid.NewGuid(), amount, 1m, 10000m, Now).Value!;
+            typeof(Donation).GetProperty(nameof(Donation.Campaign))!.SetValue(donation, campaign);
+            return donation;
+        }
     }
 }
