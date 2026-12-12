@@ -1,5 +1,6 @@
 ﻿using DonationHup.Application.Common.Results;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 
 namespace DonationHup.API.ErrorHandling
 {
@@ -18,21 +19,33 @@ namespace DonationHup.API.ErrorHandling
             _ => StatusCodes.Status500InternalServerError
         };
 
+        private static string Translate(IStringLocalizer? localizer, string key, string fallback)
+        {
+            if (localizer is null)
+                return fallback;
+
+            var text = localizer[key];
+            return text.ResourceNotFound ? fallback : text.Value;
+        }
+
         public static ObjectResult Create(HttpContext http, Error error)
         {
             var status = StatusOf(error.Type);
+            var localizer = http.RequestServices.GetService<IStringLocalizer<SharedResource>>();
 
             var problem = new ProblemDetails
             {
                 Type = $"https://httpstatuses.io/{status}",
-                Title = error.Message,
+                Title = Translate(localizer, error.Code, error.Message),
                 Status = status
             };
             problem.Extensions["code"] = error.Code;
             problem.Extensions["traceId"] = http.TraceIdentifier;
 
             if (error is ValidationError validation)
-                problem.Extensions["errors"] = validation.Errors;
+                problem.Extensions["errors"] = validation.Errors.ToDictionary(
+                    e => e.Key,
+                    e => e.Value.Select(m => Translate(localizer, m, m)).ToArray());
 
             return new ObjectResult(problem)
             {

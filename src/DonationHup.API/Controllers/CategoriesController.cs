@@ -1,4 +1,5 @@
-﻿using DonationHup.Application.Features.Categories.Commend.CreateCategory;
+﻿using Asp.Versioning;
+using DonationHup.Application.Features.Categories.Commend.CreateCategory;
 using DonationHup.Application.Features.Categories.Commend.DeleteCategory;
 using DonationHup.Application.Features.Categories.Commend.UpdateCategory;
 using DonationHup.Application.Features.Categories.Quey.GetCategorieById;
@@ -11,19 +12,20 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace DonationHup.API.Controllers
 {
-    [Route("api/v1/categories")]
-    public class CategoriesController : ApiController 
+    [ApiVersion("1.0")]
+    [Route("api/v{version:apiVersion}/categories")]
+    public class CategoriesController : ApiController
     {
         public CategoriesController(ISender sender) : base(sender) { }
         [AllowAnonymous]
         [HttpGet]
         public async Task<IActionResult> GetAll(CancellationToken ct) =>
-            Handle(await Sender.Send(new GetCategoriesQuery(), ct));
+            Handle(await Sender.Send(new GetCategoriesQuery(Language), ct));
 
         [AllowAnonymous]
         [HttpGet("{id:guid}")]
         public async Task<IActionResult> GetById(Guid id, CancellationToken ct) =>
-             Handle(await Sender.Send(new GetCategoryByIdQuary(id), ct));
+             Handle(await Sender.Send(new GetCategoryByIdQuary(id, Language), ct));
 
 
         [Authorize(Roles = Roles.Admin)]

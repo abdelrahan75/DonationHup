@@ -1,6 +1,7 @@
 ﻿using DonationHup.API.ErrorHandling;
 using DonationHup.Application.Common.Results;
 using MediatR;
+using System.Globalization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DonationHup.API.Controllers
@@ -14,6 +15,8 @@ namespace DonationHup.API.Controllers
         }
 
         protected ISender Sender { get; }
+
+        protected string Language => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
 
         protected Guid CurrentUserId => Guid.Parse(User.FindFirst("sub")!.Value);
 

@@ -1,13 +1,17 @@
-
 using DonationHub.Infrastructure;
 using DonationHub.Infrastructure.data;
 using DonationHub.Infrastructure.Identity;
 using DonationHup.API.ErrorHandling;
 using DonationHup.API.Exceptions;
-using DonationHup.API.OpenApi;
+using DonationHup.API.Extensions;
+using DonationHup.API.Security;
 using DonationHup.Application;
+using DonationHup.Application.Common.Interfaces;
 using DonationHup.Application.Common.Results;
+using DonationHup.Application.Optians;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using Scalar.AspNetCore;
 using System.Text.Json.Serialization;
 
@@ -18,8 +22,6 @@ namespace DonationHup
         public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
-
-            // Add services to the container.
 
             builder.Services.AddControllers()
                 .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()))
@@ -33,43 +35,44 @@ namespace DonationHup
                                 e => e.Value!.Errors.Select(x => string.IsNullOrEmpty(x.ErrorMessage) ? "The value is invalid." : x.ErrorMessage).ToArray());
                         return ProblemFactory.Create(ctx.HttpContext, new ValidationError(errors));
                     });
-            builder.Services.AddOpenApi(options => options.AddDocumentTransformer<BearerSecuritySchemeTransformer>());
 
-            // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddInfrastructureServices(builder.Configuration);
             builder.Services.AddApplicationServices(builder.Configuration);
+
+            builder.Services.AddHttpContextAccessor();
+            builder.Services.AddScoped<ICurrentUser, CurrentUser>();
+
+            builder.Services.AddApiLocalization();
+            builder.Services.AddApiVersioningWithDocs();
+            builder.Services.AddRateLimiting();
+            builder.Services.AddCorsPolicy();
 
             builder.Services.AddProblemDetails();
             builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
             builder.Services.AddJwtAuthentication();
 
-
-
-
-
             var app = builder.Build();
+
             app.UseExceptionHandler();
+            app.UseRequestLocalization(app.Services.GetRequiredService<IOptions<RequestLocalizationOptions>>().Value);
 
             using (var scope = app.Services.CreateScope())
             {
                 await IdentitySeeder.SeedAsync(scope.ServiceProvider, app.Environment.IsDevelopment());
             }
 
-
-            // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
                 app.MapOpenApi();
                 app.MapScalarApiReference();
-
             }
 
             app.UseHttpsRedirection();
 
+            app.UseCors(CorsOptions.PolicyName);
             app.UseAuthentication();
+            app.UseRateLimiter();
             app.UseAuthorization();
-
-
 
             app.MapControllers();
 

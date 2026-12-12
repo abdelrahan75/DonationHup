@@ -9,9 +9,9 @@ namespace DonationHub.Infrastructure.Caching
     public class MemoryCacheService : ICacheService
     {
         private readonly IMemoryCache _memory;
-        private readonly CacheOptions _options;
+        private readonly DonationHup.Application.Optians.CacheOptions _options;
 
-        public MemoryCacheService(IMemoryCache memory, IOptions<CacheOptions> options)
+        public MemoryCacheService(IMemoryCache memory, IOptions<DonationHup.Application.Optians.CacheOptions> options)
         {
             _memory = memory;
             _options = options.Value;

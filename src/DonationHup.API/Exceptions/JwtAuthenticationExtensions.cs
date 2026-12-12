@@ -1,4 +1,6 @@
-﻿using DonationHup.Application.Optians;
+﻿using DonationHup.Application.Common.Security;
+using DonationHup.Application.Optians;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
@@ -17,7 +19,7 @@ namespace DonationHup.API.Exceptions
                 {
                     var jwt = jwtOptions.Value;
 
-                    bearer.MapInboundClaims = false; 
+                    bearer.MapInboundClaims = false;
                     bearer.TokenValidationParameters = new TokenValidationParameters
                     {
                         ValidateIssuer = true,
@@ -33,9 +35,13 @@ namespace DonationHup.API.Exceptions
                     };
                 });
 
-            services.AddAuthorization();
+            services.AddAuthorization(options =>
+                options.AddPolicy(Policies.CampaignOwner, policy =>
+                    policy.AddRequirements(new CampaignOwnershipRequirement())));
+
+            services.AddSingleton<IAuthorizationHandler, CampaignOwnershipHandler>();
             return services;
         }
-}
+    }
 
 }

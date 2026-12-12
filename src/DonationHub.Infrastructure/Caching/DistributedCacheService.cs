@@ -13,12 +13,12 @@ namespace DonationHub.Infrastructure.Caching
         private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
         private readonly IDistributedCache _cache;
-        private readonly CacheOptions _options;
+        private readonly DonationHup.Application.Optians.CacheOptions _options;
         private readonly ILogger<DistributedCacheService> _logger;
 
         public DistributedCacheService(
             IDistributedCache cache,
-            IOptions<CacheOptions> options,
+            IOptions<DonationHup.Application.Optians.CacheOptions> options,
             ILogger<DistributedCacheService> logger)
         {
             _cache = cache;
