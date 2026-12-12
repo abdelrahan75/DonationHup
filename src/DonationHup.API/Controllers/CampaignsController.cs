@@ -15,7 +15,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace DonationHup.API.Controllers
 {
-    [ApiVersion("1.0")]
+    [Asp.Versioning.ApiVersion("1.0")]
     [Route("api/v{version:apiVersion}/campaigns")]
     public class CampaignsController : ApiController
     {

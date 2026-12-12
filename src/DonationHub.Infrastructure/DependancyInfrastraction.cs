@@ -40,7 +40,7 @@ namespace DonationHub.Infrastructure
             services.AddScoped<ICampaignRepository, CampaignRepository>();
             services.AddScoped<IReceiptNumberGenerator, ReceiptNumberGenerator>();
 
-            var cache = configuration.GetSection(CacheOptions.SectionName).Get<CacheOptions>() ?? new CacheOptions();
+            var cache = configuration.GetSection(DonationHup.Application.Optians.CacheOptions.SectionName).Get<DonationHup.Application.Optians.CacheOptions>() ?? new DonationHup.Application.Optians.CacheOptions();
             if (cache.Provider == "Redis")
             {
                 services.AddStackExchangeRedisCache(options =>

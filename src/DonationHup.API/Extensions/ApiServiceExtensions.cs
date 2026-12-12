@@ -9,6 +9,9 @@ using Microsoft.AspNetCore.Localization;
 using Microsoft.Extensions.Options;
 using System.Globalization;
 using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Versioning;
+using ApiVersion = Asp.Versioning.ApiVersion;
 
 namespace DonationHup.API.Extensions
 {
@@ -41,7 +44,7 @@ namespace DonationHup.API.Extensions
             {
                 options.DefaultApiVersion = new ApiVersion(1, 0);
                 options.ReportApiVersions = true;
-                options.ApiVersionReader = new UrlSegmentApiVersionReader();
+                options.ApiVersionReader = new Asp.Versioning.UrlSegmentApiVersionReader();
             })
                 .AddMvc()
                 .AddApiExplorer(options =>
