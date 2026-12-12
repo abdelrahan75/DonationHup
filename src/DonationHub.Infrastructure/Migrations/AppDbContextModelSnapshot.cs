@@ -22,6 +22,8 @@ namespace DonationHub.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.HasSequence("ReceiptNumbers");
+
             modelBuilder.Entity("DonationHub.Infrastructure.Identity.ApplicationUser", b =>
                 {
                     b.Property<Guid>("Id")
@@ -267,7 +269,11 @@ namespace DonationHub.Infrastructure.Migrations
 
                     b.HasIndex("CampaignId");
 
-                    b.HasIndex("DonorUserId");
+                    b.HasIndex("ReceiptNumber")
+                        .IsUnique()
+                        .HasFilter("[ReceiptNumber] IS NOT NULL");
+
+                    b.HasIndex("DonorUserId", "CreatedAt");
 
                     b.ToTable("Donations", (string)null);
                 });
